@@ -2,357 +2,66 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8">
 
-<title>Dans Eden Karakter</title>
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no,
+                   viewport-fit=cover">
 
-<style>
-    * {
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
-    }
+    <title>DirekDans 3D</title>
 
-    html, body {
-        margin: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        font-family: Arial, sans-serif;
-    }
-
-    body {
-        background:
-            radial-gradient(circle at 50% 20%, #4c1d95, transparent 45%),
-            linear-gradient(135deg, #090014, #17002b, #05000b);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: white;
-        touch-action: manipulation;
-    }
-
-    .stage {
-        width: 100vw;
-        height: 100vh;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-    }
-
-    /* Işıklar */
-    .light {
-        position: absolute;
-        width: 45vw;
-        height: 100vh;
-        filter: blur(35px);
-        opacity: .25;
-        transform-origin: bottom center;
-        animation: lightMove 4s ease-in-out infinite alternate;
-    }
-
-    .light.one {
-        background: #ff00cc;
-        transform: rotate(-25deg);
-        left: -20vw;
-    }
-
-    .light.two {
-        background: #00eaff;
-        transform: rotate(25deg);
-        right: -20vw;
-        animation-delay: -2s;
-    }
-
-    @keyframes lightMove {
-        from { transform: rotate(-30deg); }
-        to   { transform: rotate(30deg); }
-    }
-
-    /* Zemin */
-    .floor {
-        position: absolute;
-        bottom: -12vh;
-        width: 140vw;
-        height: 35vh;
-        border-radius: 50%;
-        background: radial-gradient(
-            ellipse,
-            rgba(255,255,255,.18),
-            rgba(255,255,255,.02) 55%,
-            transparent 70%
-        );
-        box-shadow: 0 -10px 50px rgba(255,0,200,.15);
-    }
-
-    /* Karakter */
-    .character {
-        position: relative;
-        width: min(75vw, 360px);
-        height: min(88vh, 700px);
-        z-index: 5;
-        animation: bodyDance .8s ease-in-out infinite alternate;
-        transform-origin: bottom center;
-    }
-
-    @keyframes bodyDance {
-        from {
-            transform: translateY(0) rotate(-2deg);
-        }
-        to {
-            transform: translateY(-18px) rotate(2deg);
-        }
-    }
-
-    .head {
-        position: absolute;
-        top: 7%;
-        left: 50%;
-        width: 22%;
-        aspect-ratio: 1;
-        transform: translateX(-50%);
-        border-radius: 50%;
-        background: linear-gradient(145deg, #f7c6a5, #d58b6c);
-        box-shadow: 0 0 25px rgba(255,180,150,.3);
-        z-index: 4;
-    }
-
-    /* Saç */
-    .hair {
-        position: absolute;
-        top: 3%;
-        left: 43%;
-        width: 30%;
-        height: 23%;
-        border-radius: 50% 50% 45% 45%;
-        background: #171018;
-        z-index: 5;
-        transform: rotate(-4deg);
-    }
-
-    .hair:after {
-        content: "";
-        position: absolute;
-        left: -20%;
-        top: 25%;
-        width: 40%;
-        height: 100%;
-        border-radius: 50%;
-        background: #171018;
-    }
-
-    /* Gövde */
-    .body {
-        position: absolute;
-        top: 27%;
-        left: 50%;
-        width: 30%;
-        height: 34%;
-        transform: translateX(-50%);
-        border-radius: 45% 45% 25% 25%;
-        background: linear-gradient(
-            90deg,
-            #6d1b7b,
-            #d946ef,
-            #6d1b7b
-        );
-        box-shadow: 0 0 35px rgba(217,70,239,.35);
-    }
-
-    /* Kollar */
-    .arm {
-        position: absolute;
-        width: 9%;
-        height: 32%;
-        top: 28%;
-        border-radius: 30px;
-        background: linear-gradient(#f7c6a5, #d58b6c);
-        transform-origin: top center;
-        z-index: 2;
-    }
-
-    .arm.left {
-        left: 29%;
-        animation: leftArm .8s ease-in-out infinite alternate;
-    }
-
-    .arm.right {
-        right: 29%;
-        animation: rightArm .8s ease-in-out infinite alternate;
-    }
-
-    @keyframes leftArm {
-        from { transform: rotate(35deg); }
-        to   { transform: rotate(-55deg); }
-    }
-
-    @keyframes rightArm {
-        from { transform: rotate(-35deg); }
-        to   { transform: rotate(55deg); }
-    }
-
-    /* Bacaklar */
-    .leg {
-        position: absolute;
-        top: 56%;
-        width: 12%;
-        height: 39%;
-        border-radius: 30px;
-        background: linear-gradient(90deg, #222, #090909);
-        transform-origin: top center;
-    }
-
-    .leg.left {
-        left: 39%;
-        animation: leftLeg .8s ease-in-out infinite alternate;
-    }
-
-    .leg.right {
-        right: 39%;
-        animation: rightLeg .8s ease-in-out infinite alternate;
-    }
-
-    @keyframes leftLeg {
-        from { transform: rotate(8deg); }
-        to   { transform: rotate(-18deg); }
-    }
-
-    @keyframes rightLeg {
-        from { transform: rotate(-8deg); }
-        to   { transform: rotate(18deg); }
-    }
-
-    /* Ayakkabılar */
-    .shoe {
-        position: absolute;
-        bottom: 2%;
-        width: 20%;
-        height: 6%;
-        border-radius: 50% 40% 25% 25%;
-        background: #111;
-        box-shadow: 0 0 15px rgba(255,255,255,.15);
-    }
-
-    .shoe.left {
-        left: 30%;
-        transform: rotate(-8deg);
-    }
-
-    .shoe.right {
-        right: 30%;
-        transform: rotate(8deg);
-    }
-
-    /* Başlık */
-    .title {
-        position: absolute;
-        top: 4vh;
-        width: 100%;
-        text-align: center;
-        font-size: clamp(18px, 5vw, 28px);
-        font-weight: bold;
-        letter-spacing: 3px;
-        text-shadow: 0 0 15px #ff00cc;
-        z-index: 10;
-    }
-
-    .hint {
-        position: absolute;
-        bottom: 4vh;
-        width: 100%;
-        text-align: center;
-        font-size: 14px;
-        opacity: .7;
-        z-index: 10;
-    }
-
-    /* Dokununca farklı hareket */
-    .stage.party .character {
-        animation:
-            partyBody .35s ease-in-out infinite alternate;
-    }
-
-    .stage.party .arm.left {
-        animation:
-            partyLeftArm .35s ease-in-out infinite alternate;
-    }
-
-    .stage.party .arm.right {
-        animation:
-            partyRightArm .35s ease-in-out infinite alternate;
-    }
-
-    @keyframes partyBody {
-        from { transform: translateY(0) rotate(-7deg) scale(1); }
-        to   { transform: translateY(-30px) rotate(7deg) scale(1.03); }
-    }
-
-    @keyframes partyLeftArm {
-        from { transform: rotate(-70deg); }
-        to   { transform: rotate(75deg); }
-    }
-
-    @keyframes partyRightArm {
-        from { transform: rotate(70deg); }
-        to   { transform: rotate(-75deg); }
-    }
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="stage" id="stage">
+    <div id="app">
 
-    <div class="light one"></div>
-    <div class="light two"></div>
+        <div id="loading">
+            <div class="loader"></div>
+            <div>3D karakter yükleniyor...</div>
+        </div>
 
-    <div class="title">
-        DANCE MODE
-    </div>
+        <div id="error">
+            Karakter yüklenemedi.
+        </div>
 
-    <div class="character">
+        <div class="ui">
 
-        <div class="hair"></div>
-        <div class="head"></div>
+            <div class="title">
+                DİREKDANS
+            </div>
 
-        <div class="arm left"></div>
-        <div class="arm right"></div>
+            <button id="danceButton">
+                💃
+            </button>
 
-        <div class="body"></div>
-
-        <div class="leg left"></div>
-        <div class="leg right"></div>
-
-        <div class="shoe left"></div>
-        <div class="shoe right"></div>
+        </div>
 
     </div>
 
-    <div class="floor"></div>
 
-    <div class="hint">
-        👆 Ekrana dokun
-    </div>
+    <!-- Three.js -->
 
-</div>
+    <script type="importmap">
+    {
+        "imports": {
+            "three":
+            "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
 
-<script>
-    const stage = document.getElementById("stage");
-
-    function party() {
-        stage.classList.add("party");
-
-        setTimeout(() => {
-            stage.classList.remove("party");
-        }, 3000);
+            "three/addons/":
+            "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
     }
+    </script>
 
-    document.addEventListener("click", party);
-    document.addEventListener("touchstart", party, { passive: true });
-</script>
+
+    <!-- Ana JavaScript -->
+
+    <script type="module" src="app.js"></script>
 
 </body>
 </html>
