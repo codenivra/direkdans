@@ -1,46 +1,16 @@
+```javascript
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+
+import { GLTFLoader } from
+"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
+
+
+const app = document.getElementById("app");
 const loading = document.getElementById("loading");
-const errorBox = document.getElementById("error");
-
-function status(message) {
-    console.log(message);
-
-    if (loading) {
-        loading.innerHTML = `
-            <div>${message}</div>
-        `;
-    }
-}
-
-status("Three.js kontrol ediliyor...");
 
 
-/* THREE KONTROLÜ */
-
-if (typeof THREE === "undefined") {
-
-    status("HATA: Three.js yüklenmedi.");
-    throw new Error("Three.js yüklenmedi.");
-
-}
-
-status("Three.js OK");
-
-
-/* GLTFLoader KONTROLÜ */
-
-if (typeof THREE.GLTFLoader === "undefined") {
-
-    status("HATA: GLTFLoader yüklenmedi.");
-    throw new Error("GLTFLoader yüklenmedi.");
-
-}
-
-status("GLTFLoader OK");
-
-
-/* =====================================
-   SAHNE
-===================================== */
+/* SAHNE */
 
 const scene = new THREE.Scene();
 
@@ -48,9 +18,7 @@ scene.background =
     new THREE.Color(0x050509);
 
 
-/* =====================================
-   KAMERA
-===================================== */
+/* KAMERA */
 
 const camera =
     new THREE.PerspectiveCamera(
@@ -61,34 +29,20 @@ const camera =
         100
     );
 
-camera.position.set(
-    0,
-    1.5,
-    5
-);
+camera.position.set(0, 1.5, 5);
 
-camera.lookAt(
-    0,
-    1.5,
-    0
-);
+camera.lookAt(0, 1.5, 0);
 
 
-/* =====================================
-   RENDERER
-===================================== */
+/* RENDERER */
 
 const renderer =
     new THREE.WebGLRenderer({
-        antialias: true,
-        powerPreference: "high-performance"
+        antialias: true
     });
 
 renderer.setPixelRatio(
-    Math.min(
-        window.devicePixelRatio,
-        2
-    )
+    Math.min(window.devicePixelRatio, 2)
 );
 
 renderer.setSize(
@@ -99,14 +53,12 @@ renderer.setSize(
 renderer.outputColorSpace =
     THREE.SRGBColorSpace;
 
-document
-    .getElementById("app")
-    .appendChild(renderer.domElement);
+app.appendChild(
+    renderer.domElement
+);
 
 
-/* =====================================
-   IŞIK
-===================================== */
+/* IŞIK */
 
 scene.add(
     new THREE.HemisphereLight(
@@ -116,31 +68,30 @@ scene.add(
     )
 );
 
-
 const light =
     new THREE.DirectionalLight(
         0xffffff,
         3
     );
 
-light.position.set(
-    2,
-    4,
-    3
-);
+light.position.set(2, 4, 3);
 
 scene.add(light);
 
 
-/* =====================================
-   GLB
-===================================== */
-
-status("character.glb yükleniyor...");
-
+/* GLB */
 
 const loader =
-    new THREE.GLTFLoader();
+    new GLTFLoader();
+
+const clock =
+    new THREE.Clock();
+
+let mixer = null;
+
+
+loading.innerHTML =
+    "<div>character.glb yükleniyor...</div>";
 
 
 loader.load(
@@ -150,35 +101,31 @@ loader.load(
     function(gltf) {
 
         console.log(
-            "GLB başarıyla yüklendi:",
-            gltf
+            "GLB başarıyla yüklendi"
         );
+
+        console.log(
+            "Animasyon sayısı:",
+            gltf.animations.length
+        );
+
 
         const character =
             gltf.scene;
 
-        scene.add(
-            character
-        );
+        scene.add(character);
 
 
-        /* Modeli otomatik ölçekle */
+        /* MODEL BOYUTU */
 
         const box =
             new THREE.Box3()
-                .setFromObject(
-                    character
-                );
+                .setFromObject(character);
 
         const size =
             box.getSize(
                 new THREE.Vector3()
             );
-
-        console.log(
-            "Model boyutu:",
-            size
-        );
 
 
         if (size.y > 0) {
@@ -186,38 +133,27 @@ loader.load(
             const scale =
                 3.2 / size.y;
 
-            character.scale.setScalar(
-                scale
-            );
+            character.scale
+                .setScalar(scale);
 
         }
 
 
-        /* Zemine oturt */
+        /* ZEMİNE OTURT */
 
-        const newBox =
+        const box2 =
             new THREE.Box3()
-                .setFromObject(
-                    character
-                );
+                .setFromObject(character);
 
         character.position.y =
-            -newBox.min.y;
+            -box2.min.y;
 
 
-        /* Animasyon */
+        /* ANİMASYON */
 
-        if (
-            gltf.animations &&
-            gltf.animations.length
-        ) {
+        if (gltf.animations.length > 0) {
 
-            console.log(
-                "Animasyon:",
-                gltf.animations.length
-            );
-
-            const mixer =
+            mixer =
                 new THREE.AnimationMixer(
                     character
                 );
@@ -229,51 +165,15 @@ loader.load(
 
             action.play();
 
-
-            function animateWithMixer() {
-
-                requestAnimationFrame(
-                    animateWithMixer
-                );
-
-                mixer.update(
-                    0.016
-                );
-
-                renderer.render(
-                    scene,
-                    camera
-                );
-
-            }
-
-            animateWithMixer();
+            console.log(
+                "Dans animasyonu başladı"
+            );
 
         } else {
 
             console.log(
-                "GLB içinde animasyon yok."
+                "GLB içinde animasyon yok"
             );
-
-            status(
-                "Karakter yüklendi — animasyon bulunamadı."
-            );
-
-
-            function animate() {
-
-                requestAnimationFrame(
-                    animate
-                );
-
-                renderer.render(
-                    scene,
-                    camera
-                );
-
-            }
-
-            animate();
 
         }
 
@@ -295,17 +195,10 @@ loader.load(
                     100
                 );
 
-            status(
-                "character.glb yükleniyor... " +
+            loading.innerHTML =
+                "<div>3D karakter yükleniyor... " +
                 percent +
-                "%"
-            );
-
-        } else {
-
-            status(
-                "character.glb indiriliyor..."
-            );
+                "%</div>";
 
         }
 
@@ -319,18 +212,39 @@ loader.load(
             error
         );
 
-        status(
-            "GLB yükleme hatası. F12 Console'u kontrol et."
-        );
+        loading.innerHTML =
+            "<div>GLB yüklenemedi.</div>";
 
     }
 
 );
 
 
-/* =====================================
-   EKRAN
-===================================== */
+/* ANİMASYON DÖNGÜSÜ */
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const delta =
+        clock.getDelta();
+
+    if (mixer) {
+
+        mixer.update(delta);
+
+    }
+
+    renderer.render(
+        scene,
+        camera
+    );
+}
+
+animate();
+
+
+/* TELEFON EKRANI */
 
 window.addEventListener(
     "resize",
@@ -349,4 +263,4 @@ window.addEventListener(
 
     }
 );
-
+```
