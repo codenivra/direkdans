@@ -1,4 +1,3 @@
-javascript
 const loading = document.getElementById("loading");
 const errorBox = document.getElementById("error");
 
