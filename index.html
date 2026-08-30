@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -13,55 +13,41 @@
 
     <title>DirekDans 3D</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <div id="app">
+<div id="app">
 
-        <div id="loading">
-            <div class="loader"></div>
-            <div>3D karakter yükleniyor...</div>
-        </div>
-
-        <div id="error">
-            Karakter yüklenemedi.
-        </div>
-
-        <div class="ui">
-
-            <div class="title">
-                DİREKDANS
-            </div>
-
-            <button id="danceButton">
-                💃
-            </button>
-
-        </div>
-
+    <div id="loading">
+        <div class="loader"></div>
+        <div>3D karakter yükleniyor...</div>
     </div>
 
+    <div id="error">
+        3D karakter yüklenemedi.
+    </div>
 
-    <!-- Three.js -->
+    <div class="ui">
+        <div class="title">DİREKDANS</div>
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three":
-            "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        <button id="danceButton">
+            💃
+        </button>
+    </div>
 
-            "three/addons/":
-            "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-        }
-    }
-    </script>
+</div>
 
 
-    <!-- Ana JavaScript -->
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.min.js"></script>
 
-    <script type="module" src="app.js"></script>
+<!-- GLTF Loader -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/js/loaders/GLTFLoader.js"></script>
+
+<!-- Bizim kodumuz -->
+<script src="./app.js"></script>
 
 </body>
 </html>
